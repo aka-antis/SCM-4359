@@ -1,4 +1,6 @@
-﻿namespace RentalCredits.Store
+﻿using System.Net.WebSockets;
+
+namespace RentalCredits.Store
 {
     public record Reservation(string ResourceId, long Credits, bool Released);
 
@@ -62,6 +64,39 @@
             _remaining[reservation.ResourceId] += reservation.Credits;
             _reservations[rentalId] = reservation with { Released = true };
             return _remaining[reservation.ResourceId];
+        }
+        public long Adjust(string rentalId, string resourceId, long credits) 
+        {
+            if (credits <= 0)
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+            if (!_reservations.TryGetValue(rentalId, out var reservation))
+            {
+                throw new KeyNotFoundException();
+            }
+            if (reservation.Released)
+            {
+                throw new InvalidOperationException();
+            }
+
+            var remaining = GetRemaining(resourceId);
+
+            var available = remaining;
+
+            if (reservation.ResourceId == resourceId)
+            {
+                available += reservation.Credits;
+            }
+            if (available < credits)
+            {
+                throw new InvalidOperationException();
+            }
+
+            _remaining[reservation.ResourceId] += reservation.Credits;
+            _remaining[resourceId] -= credits;
+            _reservations[rentalId] = new Reservation(resourceId, credits, false);
+            return _remaining[resourceId];
         }
     }
 }
