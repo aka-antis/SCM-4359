@@ -20,10 +20,11 @@ builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(options =>
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
 {
-    app.MapOpenApi();
-}
+    options.SwaggerEndpoint("/openapi/v1.json", "Rental API");
+});
 
 app.UseHttpsRedirection();
 
