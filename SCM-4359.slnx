@@ -3,6 +3,7 @@
     <File Path="capacity.proto" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
     <File Path="assignment-config.json" />
     <File Path="new-token.ps1" />
   </Folder>
