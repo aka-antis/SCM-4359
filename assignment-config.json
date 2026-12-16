@@ -34,5 +34,13 @@
     "formula": "quantity * days",
     "minRentalDays": 1,
     "maxRentalDays": 4
+  },
+  "Kestrel": {
+    "Endpoints": {
+      "Grpc": {
+        "Url": "http://localhost:5001",
+        "Protocols": "Http2"
+      }
+    }
   }
 }
