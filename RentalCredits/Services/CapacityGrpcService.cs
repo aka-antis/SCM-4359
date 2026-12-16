@@ -7,10 +7,17 @@ namespace RentalCredits.Services;
 public class CapacityGrpcService : CapacityService.CapacityServiceBase
 {
     private readonly CapacityStore _store;
+    private readonly IConfiguration _config;                                // 1. NEW: under your _store line
 
-    public CapacityGrpcService(CapacityStore store)
+    public CapacityGrpcService(CapacityStore store, IConfiguration config)
     {
         _store = store;
+        _config = config;
+    }
+    public override Task<ResetReply> Reset(ResetRequest request, ServerCallContext context)  // 3. NEW method
+    {
+        _store.Reset(_config.GetValue<int>("assignmentNumber"), _config.GetValue<long>("initialCapacity"));
+        return Task.FromResult(new ResetReply());
     }
 
     public override Task<CreditsReply> Reserve(ReserveRequest request, ServerCallContext context)
@@ -84,4 +91,5 @@ public class CapacityGrpcService : CapacityService.CapacityServiceBase
             throw new RpcException(new Status(StatusCode.NotFound, "Resource not found"));
         }
     }
+
 }

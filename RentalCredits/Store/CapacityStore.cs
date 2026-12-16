@@ -98,5 +98,17 @@ namespace RentalCredits.Store
             _reservations[rentalId] = new Reservation(resourceId, credits, false);
             return _remaining[resourceId];
         }
+        public void Reset(int n, long capacity)
+        {
+            _remaining.Clear();
+            _reservations.Clear();
+
+            _remaining[$"{n}-R1"] = capacity;
+            _remaining[$"{n}-R2"] = capacity + 5;
+            _remaining[$"{n}-R3"] = capacity + 10;
+        }
+
+
     }
+
 }

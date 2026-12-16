@@ -219,5 +219,20 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
     };
     return Results.Ok(updated);
 })
+
 .Produces<Rental>(StatusCodes.Status200OK);
+app.MapPost("/api/reset", async (CapacityService.CapacityServiceClient client) =>
+{
+    try
+    {
+        await client.ResetAsync(new ResetRequest(), deadline: DateTime.UtcNow.AddSeconds(3));
+    }
+    catch (RpcException)
+    {
+        return Results.Json("Credits service is unavailable", statusCode: 503);
+    }
+
+    rentals.Clear();
+    return Results.NoContent();
+});
 app.Run();

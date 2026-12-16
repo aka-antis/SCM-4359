@@ -9,6 +9,7 @@ service CapacityService{
 	rpc Reserve(ReserveRequest) returns (CreditsReply);
 	rpc Release(ReleaseRequest) returns (CreditsReply);
 	rpc Adjust(AdjustRequest) returns (CreditsReply);
+	rpc Reset(ResetRequest) returns (ResetReply);
 }
 
 message GetRemainingRequest{
@@ -34,3 +35,5 @@ int64 credits = 3;
 message CreditsReply{
 int64 remaining = 1;
 }
+message ResetRequest {}
+message ResetReply {}
