@@ -1,3 +1,4 @@
+using RentalCredits.Grpc;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
@@ -10,6 +11,11 @@ builder.Configuration.AddJsonFile(
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(options =>
+{
+    options.Address = new Uri(builder.Configuration["CapacityUrl"] ?? "http://localhost:5001");
+});
 
 var app = builder.Build();
 
@@ -24,5 +30,11 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/test", async (CapacityService.CapacityServiceClient client) =>
+{
+    var reply = await client.GetRemainingAsync(new GetRemainingRequest { ResourceId = "4359-R1" });
+    return reply.Remaining;
+});
 
 app.Run();
