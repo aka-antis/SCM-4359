@@ -1,0 +1,489 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216171801
+Username: MOSTAFALAP\lenovo
+RunAs User: MOSTAFALAP\lenovo
+Configuration Name: 
+Machine: MOSTAFALAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 18124
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== Check Git Commit ===
+Branch: master | Commit: 9ddc0fc
+
+=== Validate Runtime Secret ===
+JWT_SECRET is set.
+
+=== Build Solution ===
+  Determining projects to restore...
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+  All projects are up-to-date for restore.
+C:\Program Files\dotnet\sdk\10.0.400-preview.0.26322.102\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(383,5): message NETSDK1057: You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy [C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj]
+C:\Program Files\dotnet\sdk\10.0.400-preview.0.26322.102\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(383,5): message NETSDK1057: You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy [C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+C:\Program Files\dotnet\sdk\10.0.400-preview.0.26322.102\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(383,5): message NETSDK1057: You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy [C:\Users\lenovo\source\repos\SCM-4359\RentalClient\RentalClient.csproj]
+  RentalTransactions -> C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\bin\Release\net10.0\RentalTransactions.dll
+  RentalCredits -> C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\bin\Release\net10.0\RentalCredits.dll
+  RentalClient -> C:\Users\lenovo\source\repos\SCM-4359\RentalClient\bin\Release\net10.0\RentalClient.dll
+
+Build succeeded.
+
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc [C:\Users\lenovo\source\repos\SCM-4359\SCM-4359.slnx]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+    6 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.61
+
+=== Run Tests ===
+  Determining projects to restore...
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  All projects are up-to-date for restore.
+C:\Program Files\dotnet\sdk\10.0.400-preview.0.26322.102\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(383,5): message NETSDK1057: You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy [C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj]
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  RentalCredits -> C:\Users\lenovo\AppData\Local\Temp\scm-tests\B\RentalCredits.dll
+
+Build succeeded.
+
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+C:\Users\lenovo\source\repos\SCM-4359\RentalCredits\RentalCredits.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.69
+  Determining projects to restore...
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  All projects are up-to-date for restore.
+C:\Program Files\dotnet\sdk\10.0.400-preview.0.26322.102\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(383,5): message NETSDK1057: You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy [C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj]
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+  RentalTransactions -> C:\Users\lenovo\AppData\Local\Temp\scm-tests\A\RentalTransactions.dll
+
+Build succeeded.
+
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\lenovo\source\repos\SCM-4359\RentalTransactions\RentalTransactions.csproj : warning NU1903: Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc
+    4 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.77
+
+REST CRUD
+  PASS  reset (204)
+  PASS  POST reserves 15 (4364)
+  PASS  GET (200)
+  PASS  PUT (200)
+  PASS  GET after PUT quantity (2)
+  PASS  GET after PUT days (4)
+  PASS  GET after PUT credits (8)
+  PASS  PUT adjusts to 8 (4371)
+  PASS  DELETE (200)
+  PASS  DELETE releases (4379)
+  PASS  second DELETE (409)
+  PASS  state unchanged (4379)
+  PASS  GET unknown (404)
+
+Business rule and validation
+  PASS  days 0 (422)
+  PASS  days 5 (422)
+  PASS  quantity 0 (400)
+  PASS  empty renter (400)
+  PASS  state unchanged (4379)
+  PASS  days 1 (201)
+  PASS  days 4 (201)
+
+Insufficient capacity
+  PASS  too many credits (409)
+  PASS  state unchanged (4379)
+
+SOAP
+  PASS  valid response (True)
+  PASS  fault for invalid ID (True)
+
+JWT and roles
+  PASS  missing token (401)
+  PASS  garbage token (401)
+  PASS  wrong signature (401)
+  PASS  expired token (401)
+  PASS  user GET (200)
+  PASS  user PUT (403)
+  PASS  user DELETE (403)
+  PASS  state unchanged (4378)
+
+WebSocket
+  PASS  WebSocket subscription ack (True)
+  PASS  WebSocket capacity notification (True)
+
+Service B outage
+  PASS  reset before outage (204)
+  PASS  capacity before outage (4379)
+  PASS  POST while Service B is stopped (503)
+  PASS  Service B restarted (True)
+  PASS  capacity unchanged after recovery (4379)
+  PASS  failed POST created no transaction event (timeout)
+
+Results
+All checks passed
+
+=== Docker Build Service B (scm-rental-credits-4359:1.0.0) ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:69 char:9
++         docker build -t "${ImageB}:${Tag}" -f $DockerfileB .
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker : #0 building with "desktop-linux" instance using docker driver
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:69 char:9
++         docker build -t "${ImageB}:${Tag}" -f $DockerfileB .
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+#1 [internal] load build definition from Dockerfile
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 463B done
+#1 transferring dockerfile: 463B done
+#1 DONE 0.0s
+#1 DONE 0.0s
+
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 ...
+#2 ...
+
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.4s
+#3 DONE 0.4s
+
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.4s
+#2 DONE 0.4s
+
+
+#4 [internal] load .dockerignore
+#4 [internal] load .dockerignore
+#4 transferring context: 65B done
+#4 transferring context: 65B done
+#4 DONE 0.0s
+#4 DONE 0.0s
+
+
+#5 [stage-1 1/3] FROM 
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#5 [stage-1 1/3] FROM
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 
+0.0s done
+#5 resolve
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.0s done
+#5 DONE 0.0s
+#5 DONE 0.0s
+
+
+#6 [build 1/6] FROM 
+mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#6 [build 1/6] FROM
+mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 
+0.0s done
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+0.0s done
+#6 DONE 0.0s
+#6 DONE 0.0s
+
+
+#7 [internal] load build context
+#7 [internal] load build context
+#7 transferring context: 11.35kB done
+#7 transferring context: 11.35kB done
+#7 DONE 0.0s
+#7 DONE 0.0s
+
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 [stage-1 2/3] WORKDIR /app
+#8 CACHED
+#8 CACHED
+
+
+#9 [build 4/6] COPY capacity.proto ./
+#9 [build 4/6] COPY capacity.proto ./
+#9 CACHED
+#9 CACHED
+
+
+#10 [build 5/6] COPY RentalCredits/ RentalCredits/
+#10 [build 5/6] COPY RentalCredits/ RentalCredits/
+#10 CACHED
+#10 CACHED
+
+
+#11 [build 6/6] RUN dotnet publish RentalCredits/RentalCredits.csproj -c Release -o /out
+#11 [build 6/6] RUN dotnet publish RentalCredits/RentalCredits.csproj -c Release -o /out
+#11 CACHED
+#11 CACHED
+
+
+#12 [build 2/6] WORKDIR /src
+#12 [build 2/6] WORKDIR /src
+#12 CACHED
+#12 CACHED
+
+
+#13 [build 3/6] COPY assignment-config.json ./
+#13 [build 3/6] COPY assignment-config.json ./
+#13 CACHED
+#13 CACHED
+
+
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 CACHED
+#14 CACHED
+
+
+#15 exporting to image
+#15 exporting to image
+#15 exporting layers done
+#15 exporting layers done
+#15 exporting manifest sha256:5b75af636fa2dd64f93738aed85d09330a96b556d0687adb9303f991654bb629 done
+#15 exporting manifest sha256:5b75af636fa2dd64f93738aed85d09330a96b556d0687adb9303f991654bb629 done
+#15 exporting config sha256:bd26ef240947a695733d13b6583a781cf2cbb7e49f3ce139fe3e750d3cd971c9 done
+#15 exporting config sha256:bd26ef240947a695733d13b6583a781cf2cbb7e49f3ce139fe3e750d3cd971c9 done
+#15 exporting attestation manifest sha256:b93a17eb08a807867236192f7e772d3bde9f3e69db1cd18cbc11469b38c94d1a 0.0s done
+#15 exporting attestation manifest sha256:b93a17eb08a807867236192f7e772d3bde9f3e69db1cd18cbc11469b38c94d1a 0.0s done
+#15 exporting manifest list sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892
+#15 exporting manifest list sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892
+#15 exporting manifest list sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892 done
+#15 exporting manifest list sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892 done
+#15 naming to docker.io/library/scm-rental-credits-4359:1.0.0 done
+#15 naming to docker.io/library/scm-rental-credits-4359:1.0.0 done
+#15 unpacking to docker.io/library/scm-rental-credits-4359:1.0.0 done
+#15 unpacking to docker.io/library/scm-rental-credits-4359:1.0.0 done
+#15 DONE 0.1s
+#15 DONE 0.1s
+
+=== Docker Build Service A (scm-rental-transactions-4359:1.0.0) ===
+docker : #0 building with "desktop-linux" instance using docker driver
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:73 char:9
++         docker build -t "${ImageA}:${Tag}" -f $DockerfileA .
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker : #0 building with "desktop-linux" instance using docker driver
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:73 char:9
++         docker build -t "${ImageA}:${Tag}" -f $DockerfileA .
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+
+#1 [internal] load build definition from Dockerfile
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 433B 0.0s done
+#1 transferring dockerfile: 433B 0.0s done
+#1 DONE 0.0s
+#1 DONE 0.0s
+
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.1s
+#2 DONE 0.1s
+
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.1s
+#3 DONE 0.1s
+
+
+#4 [internal] load .dockerignore
+#4 [internal] load .dockerignore
+#4 transferring context: 65B 0.0s done
+#4 transferring context: 65B 0.0s done
+#4 DONE 0.0s
+#4 DONE 0.0s
+
+
+#5 [stage-1 1/3] FROM 
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#5 [stage-1 1/3] FROM
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 
+0.0s done
+#5 resolve
+mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.0s done
+#5 DONE 0.0s
+#5 DONE 0.0s
+
+
+#6 [build 1/6] FROM 
+mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#6 [build 1/6] FROM
+mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 
+0.0s done
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+0.0s done
+#6 DONE 0.0s
+#6 DONE 0.0s
+
+
+#7 [internal] load build context
+#7 [internal] load build context
+#7 transferring context: 18.99kB done
+#7 transferring context: 18.99kB done
+#7 DONE 0.0s
+#7 DONE 0.0s
+
+
+#8 [build 3/6] COPY assignment-config.json ./
+#8 [build 3/6] COPY assignment-config.json ./
+#8 CACHED
+#8 CACHED
+
+
+#9 [build 6/6] RUN dotnet publish RentalTransactions/RentalTransactions.csproj -c Release -o /out
+#9 [build 6/6] RUN dotnet publish RentalTransactions/RentalTransactions.csproj -c Release -o /out
+#9 CACHED
+#9 CACHED
+
+
+#10 [stage-1 2/3] WORKDIR /app
+#10 [stage-1 2/3] WORKDIR /app
+#10 CACHED
+#10 CACHED
+
+
+#11 [build 2/6] WORKDIR /src
+#11 [build 2/6] WORKDIR /src
+#11 CACHED
+#11 CACHED
+
+
+#12 [build 4/6] COPY capacity.proto ./
+#12 [build 4/6] COPY capacity.proto ./
+#12 CACHED
+#12 CACHED
+
+
+#13 [build 5/6] COPY RentalTransactions/ RentalTransactions/
+#13 [build 5/6] COPY RentalTransactions/ RentalTransactions/
+#13 CACHED
+#13 CACHED
+
+
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 CACHED
+#14 CACHED
+
+
+#15 exporting to image
+#15 exporting to image
+#15 exporting layers done
+#15 exporting layers done
+#15 exporting manifest sha256:0c66b6edddffeb8df9b2be6a681da0c8a0d1ccef71d2ef0cb1407868b363282f done
+#15 exporting manifest sha256:0c66b6edddffeb8df9b2be6a681da0c8a0d1ccef71d2ef0cb1407868b363282f done
+#15 exporting config sha256:ba017a848d383a522cb4c2f65dd9836bbcbc757fc088ce0b59310d87a011a8b3 done
+#15 exporting config sha256:ba017a848d383a522cb4c2f65dd9836bbcbc757fc088ce0b59310d87a011a8b3 done
+#15 exporting attestation manifest sha256:e09392b4cda390a8e666aa73e26a8bfb81d9b75bd8333e8f52248a9bec21e6f0 0.0s done
+#15 exporting attestation manifest sha256:e09392b4cda390a8e666aa73e26a8bfb81d9b75bd8333e8f52248a9bec21e6f0 0.0s done
+#15 exporting manifest list sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a
+#15 exporting manifest list sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a
+#15 exporting manifest list sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a done
+#15 exporting manifest list sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a done
+#15 naming to docker.io/library/scm-rental-transactions-4359:1.0.0 done
+#15 naming to docker.io/library/scm-rental-transactions-4359:1.0.0 done
+#15 unpacking to docker.io/library/scm-rental-transactions-4359:1.0.0 done
+#15 unpacking to docker.io/library/scm-rental-transactions-4359:1.0.0 done
+#15 DONE 0.1s
+#15 DONE 0.1s
+
+=== Load Images into kind (scm) ===
+kind : Image: "scm-rental-credits-4359:1.0.0" with ID 
+"sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892" not yet present on node "scm-control-plane", 
+loading...
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:77 char:9
++         kind load docker-image "${ImageB}:${Tag}" "${ImageA}:${Tag}"  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Image: "scm-ren...ne", loading...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+kind : Image: "scm-rental-credits-4359:1.0.0" with ID
+"sha256:2225005e8d2edfbf83adaa98089c1064ed1f08e097de821162e1119310d4b892" not yet present on node "scm-control-plane",
+loading...
+At C:\Users\lenovo\source\repos\SCM-4359\build-deploy.ps1:77 char:9
++         kind load docker-image "${ImageB}:${Tag}" "${ImageA}:${Tag}"  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Image: "scm-ren...ne", loading...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Image: "scm-rental-transactions-4359:1.0.0" with ID 
+"sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a" not yet present on node "scm-control-plane", 
+loading...
+Image: "scm-rental-transactions-4359:1.0.0" with ID
+"sha256:59d4a916ae1b82ec5486eb35b04ae8cd08b3527d3a09d5ce358ddd65801f4a7a" not yet present on node "scm-control-plane",
+loading...
+
+=== Ensure Namespace (scm-4359) ===
+namespace/scm-4359 configured
+
+=== Create/Update Runtime Secret (jwt-secret) ===
+secret/jwt-secret unchanged
+
+=== Apply Kubernetes Manifests ===
+namespace/scm-4359 configured
+deployment.apps/credits unchanged
+service/credits unchanged
+deployment.apps/transactions unchanged
+service/transactions unchanged
+
+=== Wait for Service B Rollout ===
+deployment "credits" successfully rolled out
+
+=== Wait for Service A Rollout ===
+deployment "transactions" successfully rolled out
+
+=== Verify Cluster Resources ===
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/credits-6894b6d879-f7hfx        1/1     Running   0          6m30s
+pod/transactions-6845d64f65-llljl   1/1     Running   0          42s
+
+NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/credits        ClusterIP   10.96.133.178   <none>        5001/TCP   49m
+service/transactions   ClusterIP   10.96.195.43    <none>        8080/TCP   47m
+
+Pipeline completed successfully.
+**********************
+Windows PowerShell transcript end
+End time: 20261216171842
+**********************

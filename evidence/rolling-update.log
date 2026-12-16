@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216172129
+Username: MOSTAFALAP\lenovo
+RunAs User: MOSTAFALAP\lenovo
+Configuration Name: 
+Machine: MOSTAFALAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 18124
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is evidence\rolling-update.log
+PS C:\Users\lenovo\source\repos\SCM-4359> # 1. Before: confirm 1.0.0 pod
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl get pods -n scm-4359 -o wide
+
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl get deployment transactions -n scm-4359 -o jsonpath="{.spec.template.spec.containers[0].image}`n"
+
+PS C:\Users\lenovo\source\repos\SCM-4359> # 2. Trigger rolling update to 1.0.1 (already built & loaded into kind)
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl set image deployment/transactions transactions=scm-rental-transactions-4359:1.0.1 -n scm-4359
+
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl rollout status deployment/transactions -n scm-4359 --timeout=120s
+
+PS C:\Users\lenovo\source\repos\SCM-4359> # 3. After: confirm new pod name, 1.0.1 image, and rollout history
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl get pods -n scm-4359 -o wide
+
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl get deployment transactions -n scm-4359 -o jsonpath="{.spec.template.spec.containers[0].image}`n"
+
+PS C:\Users\lenovo\source\repos\SCM-4359> kubectl rollout history deployment/transactions -n scm-4359
+
+PS C:\Users\lenovo\source\repos\SCM-4359> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261216172131
+**********************
