@@ -12,6 +12,8 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 using RentalTransactions.WebSockets;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -65,6 +67,29 @@ builder.Services.AddTransient<AvailabilityService>();
 
 builder.Services.AddSingleton<RentalTransactions.WebSockets.Notifier>();
 
+var secret = Environment.GetEnvironmentVariable("JWT_SECRET");
+if (string.IsNullOrEmpty(secret) || secret.Length < 32)
+    throw new InvalidOperationException("Set JWT_SECRET to at least 32 characters.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
+            ValidateIssuer = true,
+            ValidIssuer = "rental-auth",
+            ValidateAudience = true,
+            ValidAudience = "rental-api",
+            RoleClaimType = "role"
+        };
+    });
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 app.UseServiceModel(soap =>
@@ -81,7 +106,7 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
@@ -144,7 +169,8 @@ app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.Capaci
 
      return Results.Created($"/api/rentals/{id}", rental);
 })
-.Produces<Rental>(StatusCodes.Status201Created);
+.Produces<Rental>(StatusCodes.Status201Created)
+.RequireAuthorization();
 
 app.MapGet("/api/rentals/{id}", (string id) =>
 {
@@ -157,7 +183,8 @@ app.MapGet("/api/rentals/{id}", (string id) =>
         return Results.NotFound("Rental not found");
     }
 })
-.Produces<Rental>(StatusCodes.Status200OK);
+.Produces<Rental>(StatusCodes.Status200OK)
+.RequireAuthorization();
 app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacityServiceClient client, Notifier notifier) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
@@ -198,7 +225,8 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
     await notifier.Publish(id, cancelled.resourceId, "cancelled", reply.Remaining);
     return Results.Ok(cancelled);
 })
-.Produces<Rental>(StatusCodes.Status200OK);
+.Produces<Rental>(StatusCodes.Status200OK)
+.RequireAuthorization(policy => policy.RequireRole("admin"));
 app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, CapacityService.CapacityServiceClient client, Notifier notifier) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
@@ -262,7 +290,8 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
     return Results.Ok(updated);
 })
 
-.Produces<Rental>(StatusCodes.Status200OK);
+.Produces<Rental>(StatusCodes.Status200OK)
+.RequireAuthorization(policy => policy.RequireRole("admin"));
 app.MapPost("/api/reset", async (CapacityService.CapacityServiceClient client) =>
 {
     try
@@ -276,7 +305,8 @@ app.MapPost("/api/reset", async (CapacityService.CapacityServiceClient client) =
 
     rentals.Clear();
     return Results.NoContent();
-});
+})
+.RequireAuthorization(policy => policy.RequireRole("admin"));
 
 app.UseWebSockets();
 
@@ -334,6 +364,7 @@ app.Map("/ws", async (HttpContext context, Notifier notifier, CapacityService.Ca
     {
         notifier.Remove(socket);
     }
-});
+})
+.RequireAuthorization();
 
 app.Run();
