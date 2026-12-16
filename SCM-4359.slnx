@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="assignment-config.json" />
+  </Folder>
   <Project Path="RentalCredits/RentalCredits.csproj" />
   <Project Path="RentalTransactions/RentalTransactions.csproj" />
 </Solution>

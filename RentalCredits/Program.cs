@@ -1,5 +1,10 @@
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddJsonFile(
+    Path.Combine(AppContext.BaseDirectory, "assignment-config.json"),
+    optional: false,
+    reloadOnChange: false);
+
 // Add services to the container.
 
 builder.Services.AddControllers();
