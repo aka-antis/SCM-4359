@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RentalCredits/RentalCredits.csproj" />
+  <Project Path="RentalTransactions/RentalTransactions.csproj" />
+</Solution>
