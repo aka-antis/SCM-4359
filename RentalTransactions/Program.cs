@@ -33,12 +33,31 @@ app.MapControllers();
 
 var rentals = new ConcurrentDictionary<string, Rental>();
 
-app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.CapacityServiceClient client) =>
+IResult? Validate(RentalRequest request)
 {
+    if (string.IsNullOrWhiteSpace(request.resourceId))
+        return Results.BadRequest("resourceId is required.");
+
+    if (request.renter == "")
+    {
+        return Results.BadRequest("Renter can'y be empty");
+    }
+    if (request.quantity < 1)
+    {
+        return Results.BadRequest("Quntity can't be less than 1");
+    }
     if (request.days < 1 || request.days > 4)
     {
         return Results.UnprocessableEntity("Rental days must be between 1 and 4.");
     }
+    return null;   // null means "nothing wrong"
+}
+
+app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.CapacityServiceClient client) =>
+{
+    var error = Validate(request);
+    if (error is not null) return error;
+
     var credits = request.quantity * request.days;
 
     var id = Guid.NewGuid().ToString();
@@ -89,6 +108,7 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
 
     if (rental.status == "Cancelled")
     {
+
         return Results.Conflict("Rental has already been cancelled");
     }
 
@@ -127,10 +147,10 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
     {
         return Results.Conflict("Rental has already been cancelled");
     }
-    if (request.days < 1 || request.days > 4)
-    {
-        return Results.UnprocessableEntity("Rental days must be between 1 and 4.");
-    }
+
+    var error = Validate(request);
+    if (error is not null) return error;
+
     var credits = request.quantity * request.days;
     try
     {
