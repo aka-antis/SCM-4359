@@ -1,3 +1,4 @@
+using RentalCredits.Store;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
@@ -6,10 +7,18 @@ builder.Configuration.AddJsonFile(
     reloadOnChange: false);
 
 // Add services to the container.
+if (!int.TryParse(builder.Configuration["assignmentNumber"], out var assignmentNumber) ||
+    !long.TryParse(builder.Configuration["initialCapacity"], out var capacity))
+{
+    throw new InvalidOperationException("assignmentNumber and initialCapacity must be configured.");
+}
 
+var store = new CapacityStore(assignmentNumber, capacity);
+builder.Services.AddSingleton(store);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
 
 var app = builder.Build();
 
