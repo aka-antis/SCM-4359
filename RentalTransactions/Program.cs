@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using RentalCredits.Grpc;
 using RentalTransactions.Models;
 using System.Collections.Concurrent;
+using System.Text.Json.Nodes;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
@@ -11,8 +12,39 @@ builder.Configuration.AddJsonFile(
     reloadOnChange: false);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddSchemaTransformer((schema, context, cancellationToken) =>
+    {
+        var type = context.JsonTypeInfo.Type;
 
+        if (type == typeof(RentalRequest))
+        {
+            schema.Example = new JsonObject
+            {
+                ["resourceId"] = "4359-R1",
+                ["renter"] = "Ahmed",
+                ["quantity"] = 5,
+                ["days"] = 3
+            };
+        }
+        else if (type == typeof(Rental))
+        {
+            schema.Example = new JsonObject
+            {
+                ["id"] = "bfb7cc5b-11a8-4719-8665-132339e920a4",
+                ["resourceId"] = "4359-R1",
+                ["renter"] = "Ahmed",
+                ["quantity"] = 5,
+                ["days"] = 3,
+                ["credits"] = 15,
+                ["status"] = "Active"
+            };
+        }
+
+        return Task.CompletedTask;
+    });
+});
 builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(options =>
 {
     options.Address = new Uri(builder.Configuration["CapacityUrl"] ?? "http://localhost:5001");
@@ -87,7 +119,8 @@ app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.Capaci
     rentals[id] = rental;
 
      return Results.Created($"/api/rentals/{id}", rental);
-});
+})
+.Produces<Rental>(StatusCodes.Status201Created);
 
 app.MapGet("/api/rentals/{id}", (string id) =>
 {
@@ -99,7 +132,8 @@ app.MapGet("/api/rentals/{id}", (string id) =>
     {
         return Results.NotFound("Rental not found");
     }
-});
+})
+.Produces<Rental>(StatusCodes.Status200OK);
 app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacityServiceClient client) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
@@ -137,7 +171,8 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
     var cancelled = rental with { status = "Cancelled" };
     rentals[id] = cancelled;
     return Results.Ok(cancelled);
-});
+})
+.Produces<Rental>(StatusCodes.Status200OK);
 app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, CapacityService.CapacityServiceClient client) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
@@ -183,5 +218,6 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
         credits = credits
     };
     return Results.Ok(updated);
-});
+})
+.Produces<Rental>(StatusCodes.Status200OK);
 app.Run();
