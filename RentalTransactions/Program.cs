@@ -108,7 +108,7 @@ IResult? Validate(RentalRequest request)
     return null;   // null means "nothing wrong"
 }
 
-app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.CapacityServiceClient client) =>
+app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.CapacityServiceClient client, Notifier notifier) =>
 {
     var error = Validate(request);
     if (error is not null) return error;
@@ -116,9 +116,10 @@ app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.Capaci
     var credits = request.quantity * request.days;
 
     var id = Guid.NewGuid().ToString();
+    CreditsReply reply;
     try
     {
-        await client.ReserveAsync(
+        reply = await client.ReserveAsync(
             new ReserveRequest
             {
                 RentalId = id,
@@ -139,6 +140,7 @@ app.MapPost("/api/rentals", async (RentalRequest request, CapacityService.Capaci
     }
     var rental = new Rental(id ,request.resourceId, request.renter, request.quantity, request.days, credits, "Active");
     rentals[id] = rental;
+    await notifier.Publish(id, rental.resourceId, "created", reply.Remaining);
 
      return Results.Created($"/api/rentals/{id}", rental);
 })
@@ -156,7 +158,7 @@ app.MapGet("/api/rentals/{id}", (string id) =>
     }
 })
 .Produces<Rental>(StatusCodes.Status200OK);
-app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacityServiceClient client) =>
+app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacityServiceClient client, Notifier notifier) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
     {
@@ -169,9 +171,10 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
         return Results.Conflict("Rental has already been cancelled");
     }
 
+    CreditsReply reply;
     try
     {
-        await client.ReleaseAsync(
+        reply = await client.ReleaseAsync(
 
             new ReleaseRequest
             {
@@ -192,10 +195,11 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
     }
     var cancelled = rental with { status = "Cancelled" };
     rentals[id] = cancelled;
+    await notifier.Publish(id, cancelled.resourceId, "cancelled", reply.Remaining);
     return Results.Ok(cancelled);
 })
 .Produces<Rental>(StatusCodes.Status200OK);
-app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, CapacityService.CapacityServiceClient client) =>
+app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, CapacityService.CapacityServiceClient client, Notifier notifier) =>
 {
     if (!rentals.TryGetValue(id, out var rental))
     {
@@ -210,9 +214,10 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
     if (error is not null) return error;
 
     var credits = request.quantity * request.days;
+    CreditsReply reply;
     try
     {
-        await client.AdjustAsync(
+        reply = await client.AdjustAsync(
             new AdjustRequest
             {
                 RentalId = id,
@@ -239,6 +244,21 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
         days = request.days,
         credits = credits
     };
+    await notifier.Publish(id, updated.resourceId, "updated", reply.Remaining);
+    if (rental.resourceId != updated.resourceId)
+    {
+        try
+        {
+            var old = await client.GetRemainingAsync(
+                new GetRemainingRequest { ResourceId = rental.resourceId },
+                deadline: DateTime.UtcNow.AddSeconds(3));
+            await notifier.Publish(id, rental.resourceId, "updated", old.Remaining);
+        }
+        catch (RpcException)
+        {
+            // the update already succeeded, so a missed notification shouldn't fail it
+        }
+    }
     return Results.Ok(updated);
 })
 
