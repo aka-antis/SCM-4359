@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credits
+  namespace: scm-4359
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credits
+  template:
+    metadata:
+      labels:
+        app: credits
+    spec:
+      containers:
+        - name: credits
+          image: scm-4359-rentalcredits:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: credits
+  namespace: scm-4359
+spec:
+  selector:
+    app: credits
+  ports:
+    - port: 5001
+      targetPort: 5001
