@@ -1,0 +1,38 @@
+{
+  "studentId": "4358",
+  "assignmentNumber": 4359,
+  "project": "Equipment",
+  "services": {
+    "serviceA": {
+      "name": "RentalTransactions",
+      "image": "scm-rental-transactions-4359:1.0.0"
+    },
+    "serviceB": {
+      "name": "RentalCredits",
+      "image": "scm-rental-credits-4359:1.0.0"
+    }
+  },
+  "kubernetesNamespace": "scm-4359",
+  "repositoryName": "SCM-4359",
+  "initialCapacity": 4379,
+  "resources": [
+    {
+      "resourceId": "4359-R1",
+      "initialCapacity": 4379
+    },
+    {
+      "resourceId": "4359-R2",
+      "initialCapacity": 4384
+    },
+    {
+      "resourceId": "4359-R3",
+      "initialCapacity": 4389
+    }
+  ],
+  "businessRule": {
+    "description": "Use quantity x days credits; rental days must be from 1 to 4.",
+    "formula": "quantity * days",
+    "minRentalDays": 1,
+    "maxRentalDays": 4
+  }
+}
