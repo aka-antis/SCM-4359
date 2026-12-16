@@ -1,17 +1,17 @@
 ﻿namespace RentalCredits.Store
 {
-    public record Reservation(string ResourceID, long Credits, bool Released);
+    public record Reservation(string ResourceId, long Credits, bool Released);
 
     public class CapacityStore
     {
         private readonly Dictionary<string, long> _remaining = new();
         private readonly Dictionary<string, Reservation> _reservations = new();
 
-        public CapacityStore(int n, long capacity)
+        public CapacityStore(int resourceNumber, long capacity)
         {
-            _remaining[$"{n}-R1"] = capacity;
-            _remaining[$"{n}-R2"] = capacity + 5;
-            _remaining[$"{n}-R3"] = capacity + 10;
+            _remaining[$"{resourceNumber}-R1"] = capacity;
+            _remaining[$"{resourceNumber}-R2"] = capacity + 5;
+            _remaining[$"{resourceNumber}-R3"] = capacity + 10;
 
             foreach (var (id, credits) in _remaining)
             {
@@ -19,35 +19,49 @@
             }
         }
 
-        public long GetRemaining(string ResourceID)
+        public long GetRemaining(string resourceId)
         {
-            if (_remaining.ContainsKey(ResourceID)) { return _remaining[ResourceID]; }
-            else { throw new KeyNotFoundException($"Resource '{ResourceID}' was not found."); }
+            if (_remaining.ContainsKey(resourceId)) { return _remaining[resourceId]; }
+            else { throw new KeyNotFoundException(); }
         }
 
-        public long Reserve(string RentalID, string ResourceID, long Credits)
+        public long Reserve(string rentalId, string resourceId, long credits)
         {
-            if (Credits <= 0)
+            if (credits <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(Credits), "Credits must be greater than 0.");
+                throw new ArgumentOutOfRangeException(nameof(credits));
             }
 
-            var remaining = GetRemaining(ResourceID);
+            var remaining = GetRemaining(resourceId);
 
-            if (_reservations.ContainsKey(RentalID))
+            if (_reservations.ContainsKey(rentalId))
             {
-                throw new InvalidOperationException($"Rental '{RentalID}' already exists.");
+                throw new InvalidOperationException();
             }
 
-            if (remaining < Credits)
+            if (remaining < credits)
             {
-                throw new InvalidOperationException($"Not enough credits: requested {Credits}, available {remaining}.");
+                throw new InvalidOperationException();
             }
 
-            var CreditsLeft = remaining - Credits;
-            _remaining[ResourceID] = CreditsLeft;
-            _reservations[RentalID] = new Reservation(ResourceID, Credits, false);
-            return CreditsLeft;
+            var creditsLeft = remaining - credits;
+            _remaining[resourceId] = creditsLeft;
+            _reservations[rentalId] = new Reservation(resourceId, credits, false);
+            return creditsLeft;
+        }
+        public long Release(string rentalId)
+        {
+            if (!_reservations.TryGetValue(rentalId, out var reservation))
+            { 
+                throw new KeyNotFoundException(); 
+            }
+            if (reservation.Released)
+            {
+                throw new InvalidOperationException();
+            }
+            _remaining[reservation.ResourceId] += reservation.Credits;
+            _reservations[rentalId] = reservation with { Released = true };
+            return _remaining[reservation.ResourceId];
         }
     }
 }
