@@ -113,9 +113,54 @@ app.MapDelete("/api/rentals/{id}", async (string id, CapacityService.CapacitySer
             _ => Results.Json("Credits service is unavailable", statusCode: 503)
         };
     }
-    // 4. make a cancelled copy and put it back into rentals
     var cancelled = rental with { status = "Cancelled" };
     rentals[id] = cancelled;
     return Results.Ok(cancelled);
+});
+app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, CapacityService.CapacityServiceClient client) =>
+{
+    if (!rentals.TryGetValue(id, out var rental))
+    {
+        return Results.NotFound("Rental not found.");
+    }
+    if (rental.status == "Cancelled")
+    {
+        return Results.Conflict("Rental has already been cancelled");
+    }
+    if (request.days < 1 || request.days > 4)
+    {
+        return Results.UnprocessableEntity("Rental days must be between 1 and 4.");
+    }
+    var credits = request.quantity * request.days;
+    try
+    {
+        await client.AdjustAsync(
+            new AdjustRequest
+            {
+                RentalId = id,
+                ResourceId = request.resourceId,
+                Credits = credits
+            },
+            deadline: DateTime.UtcNow.AddSeconds(3));
+    }
+    catch (RpcException ex)
+    {
+        return ex.StatusCode switch
+        {
+            StatusCode.InvalidArgument => Results.BadRequest(ex.Status.Detail),
+            StatusCode.NotFound => Results.NotFound(ex.Status.Detail),
+            StatusCode.FailedPrecondition => Results.Conflict(ex.Status.Detail),
+            _ => Results.Json("Credits service is unavailable", statusCode: 503)
+        };
+    }
+    var updated = rental with
+    {
+        resourceId = request.resourceId,
+        renter = request.renter,
+        quantity = request.quantity,
+        days = request.days,
+        credits = credits
+    };
+    return Results.Ok(updated);
 });
 app.Run();
