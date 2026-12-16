@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: credits
-          image: scm-4359-rentalcredits:1.0.0
+          image: scm-rental-credits-4359:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5001

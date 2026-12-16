@@ -32,6 +32,19 @@ function Soap($id) {
 function Credits {
     if ((Soap "4359-R1") -match '>(\d+)<') { $Matches[1] } else { "none" }
 }
+function WaitForCapacityService {
+    for ($attempt = 0; $attempt -lt 20; $attempt++) {
+        $client = [System.Net.Sockets.TcpClient]::new()
+        try {
+            $connect = $client.ConnectAsync("localhost", 15001)
+            if ($connect.Wait(500) -and $client.Connected) { return $true }
+        }
+        catch { }
+        finally { $client.Dispose() }
+        Start-Sleep -Milliseconds 250
+    }
+    return $false
+}
 function Receive($ws) {
     $buf = New-Object byte[] 4096
     $task = $ws.ReceiveAsync((New-Object "System.ArraySegment[byte]" -ArgumentList @(,$buf)), [Threading.CancellationToken]::None)
@@ -69,6 +82,10 @@ try {
     Check "POST reserves 15" 4364 (Credits)
     Check "GET" 200 (Status GET "/api/rentals/$id" $admin)
     Check "PUT" 200 (Status PUT "/api/rentals/$id" $admin (Body 2 4))
+    $updatedRental = (& curl.exe -s "$url/api/rentals/$id" -H "Authorization: Bearer $admin" | ConvertFrom-Json)
+    Check "GET after PUT quantity" 2 $updatedRental.quantity
+    Check "GET after PUT days" 4 $updatedRental.days
+    Check "GET after PUT credits" 8 $updatedRental.credits
     Check "PUT adjusts to 8" 4371 (Credits)
     Check "DELETE" 200 (Status DELETE "/api/rentals/$id" $admin)
     Check "DELETE releases" 4379 (Credits)
@@ -119,6 +136,25 @@ try {
     NewRental 1 1 | Out-Null
     $event = Receive $ws | ConvertFrom-Json
     Check "WebSocket capacity notification" $true ($event.eventType -eq "created" -and $event.remainingCapacity -eq 4378)
+
+    Write-Host "`nService B outage"
+    Check "reset before outage" 204 (Status POST "/api/reset" $admin)
+    Check "capacity before outage" 4379 (Credits)
+    Stop-Process -Id $b.Id -Force
+    $b.WaitForExit()
+    try {
+        Check "POST while Service B is stopped" 503 (Status POST "/api/rentals" $admin (Body 1 1 "outage-test"))
+    }
+    finally {
+        $env:Kestrel__Endpoints__Grpc__Url = "http://localhost:15001"
+        $b = Start-Process dotnet -ArgumentList "RentalCredits.dll" -WorkingDirectory "$dir\B" -PassThru -WindowStyle Hidden
+        Remove-Item Env:Kestrel__Endpoints__Grpc__Url -ErrorAction SilentlyContinue
+    }
+    $serviceBReady = WaitForCapacityService
+    Check "Service B restarted" $true $serviceBReady
+    if ($serviceBReady) { $recoveredCapacity = Credits } else { $recoveredCapacity = "unavailable" }
+    Check "capacity unchanged after recovery" 4379 $recoveredCapacity
+    Check "failed POST created no transaction event" "timeout" (Receive $ws)
 
     Write-Host "`nResults"
     if ($script:failed -eq 0) { Write-Host "All checks passed" -ForegroundColor Green }

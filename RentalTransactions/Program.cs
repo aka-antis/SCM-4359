@@ -272,6 +272,7 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
         days = request.days,
         credits = credits
     };
+    rentals[id] = updated;
     await notifier.Publish(id, updated.resourceId, "updated", reply.Remaining);
     if (rental.resourceId != updated.resourceId)
     {
@@ -284,7 +285,6 @@ app.MapPut("/api/rentals/{id}", async (string id, RentalRequest request, Capacit
         }
         catch (RpcException)
         {
-            // the update already succeeded, so a missed notification shouldn't fail it
         }
     }
     return Results.Ok(updated);

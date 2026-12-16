@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: transactions
-          image: scm-4359-rentaltransactions:1.0.0
+          image: scm-rental-transactions-4359:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
