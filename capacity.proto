@@ -4,7 +4,7 @@ option csharp_namespace = "RentalCredits.Grpc";
 
 package capacity;
 
-service CapacitySerivce{
+service CapacityService{
 	rpc GetRemaining(GetRemainingRequest) returns (CreditsReply);
 	rpc Reserve(ReserveRequest) returns (CreditsReply);
 	rpc Release(ReleaseRequest) returns (CreditsReply);
