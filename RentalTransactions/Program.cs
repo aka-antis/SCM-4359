@@ -8,6 +8,10 @@ using CoreWCF;
 using CoreWCF.Configuration;
 using CoreWCF.Description;
 using RentalTransactions.Soap;
+using System.Net.WebSockets;
+using System.Text;
+using System.Text.Json;
+using RentalTransactions.WebSockets;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +62,8 @@ builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(options =>
 builder.Services.AddServiceModelServices();
 builder.Services.AddServiceModelMetadata();
 builder.Services.AddTransient<AvailabilityService>();
+
+builder.Services.AddSingleton<RentalTransactions.WebSockets.Notifier>();
 
 var app = builder.Build();
 
@@ -251,4 +257,63 @@ app.MapPost("/api/reset", async (CapacityService.CapacityServiceClient client) =
     rentals.Clear();
     return Results.NoContent();
 });
+
+app.UseWebSockets();
+
+app.Map("/ws", async (HttpContext context, Notifier notifier, CapacityService.CapacityServiceClient client) =>
+{
+    if (!context.WebSockets.IsWebSocketRequest)
+    {
+        context.Response.StatusCode = 400;
+        return;
+    }
+
+    using var socket = await context.WebSockets.AcceptWebSocketAsync();
+    var buffer = new byte[4096];
+
+    try
+    {
+        while (socket.State == WebSocketState.Open)
+        {
+            // wait here until the client says something
+            var result = await socket.ReceiveAsync(buffer, context.RequestAborted);
+            if (result.MessageType == WebSocketMessageType.Close) break;
+
+            string? resourceId = null;
+            try
+            {
+                using var json = JsonDocument.Parse(Encoding.UTF8.GetString(buffer, 0, result.Count));
+                resourceId = json.RootElement.GetProperty("resourceId").GetString();
+            }
+            catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException) { }
+
+            if (string.IsNullOrWhiteSpace(resourceId))
+            {
+                await notifier.Send(socket, new { type = "error", message = "Send JSON with a resourceId" });
+                continue;
+            }
+
+            try
+            {
+                await client.GetRemainingAsync(new GetRemainingRequest { ResourceId = resourceId },
+                    deadline: DateTime.UtcNow.AddSeconds(3));
+            }
+            catch (RpcException ex)
+            {
+                var message = ex.StatusCode == StatusCode.NotFound ? "Invalid resource ID" : "Credits service is unavailable";
+                await notifier.Send(socket, new { type = "error", message });
+                continue;
+            }
+
+            notifier.Subscribe(socket, resourceId);
+            await notifier.Send(socket, new { type = "ack", resourceId });
+        }
+    }
+    catch (Exception ex) when (ex is WebSocketException or OperationCanceledException) { }
+    finally
+    {
+        notifier.Remove(socket);
+    }
+});
+
 app.Run();
