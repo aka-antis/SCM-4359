@@ -4,6 +4,11 @@ using RentalCredits.Grpc;
 using RentalTransactions.Models;
 using System.Collections.Concurrent;
 using System.Text.Json.Nodes;
+using CoreWCF;
+using CoreWCF.Configuration;
+using CoreWCF.Description;
+using RentalTransactions.Soap;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
@@ -50,7 +55,18 @@ builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(options =>
     options.Address = new Uri(builder.Configuration["CapacityUrl"] ?? "http://localhost:5001");
 });
 
+builder.Services.AddServiceModelServices();
+builder.Services.AddServiceModelMetadata();
+builder.Services.AddTransient<AvailabilityService>();
+
 var app = builder.Build();
+
+app.UseServiceModel(soap =>
+{
+    soap.AddService<AvailabilityService>();
+    soap.AddServiceEndpoint<AvailabilityService, IAvailabilityService>(new BasicHttpBinding(), "/soap");
+    app.Services.GetRequiredService<ServiceMetadataBehavior>().HttpGetEnabled = true;
+});
 
 app.MapOpenApi();
 app.UseSwaggerUI(options =>
