@@ -18,4 +18,19 @@ public class CapacityGrpcService : CapacityService.CapacityServiceBase
         var remaining = _store.Reserve(request.RentalId, request.ResourceId, request.Credits);
         return Task.FromResult(new CreditsReply { Remaining = remaining });
     }
+    public override Task<CreditsReply> Release(ReleaseRequest request, ServerCallContext context) 
+    {
+        var remaining = _store.Release(request.RentalId);
+        return Task.FromResult(new CreditsReply { Remaining = remaining });
+    }
+    public override Task<CreditsReply> Adjust(AdjustRequest request, ServerCallContext context) 
+    {
+        var remaining = _store.Adjust(request.RentalId, request.ResourceId, request.Credits);
+        return Task.FromResult(new CreditsReply { Remaining = remaining });
+    }
+    public override Task<CreditsReply> GetRemaining(GetRemainingRequest request, ServerCallContext context)
+    {
+        var remaining = _store.GetRemaining(request.ResourceId);
+        return Task.FromResult(new CreditsReply { Remaining = remaining });
+    }
 }
