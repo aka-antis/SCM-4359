@@ -18,5 +18,11 @@ namespace RentalCredits.Store
                 Console.WriteLine($"{id}: {credits}");
             }
         }
+        public long GetRemaining(string ResourceID) 
+        {
+            if ( _remaining.ContainsKey( ResourceID ) ) { return _remaining[ ResourceID ]; }
+            else { throw new KeyNotFoundException($"Resource '{ResourceID}' was not found."); }
+        }
+
     }
 }
