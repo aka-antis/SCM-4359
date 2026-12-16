@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="assignment-config.json" />
+    <File Path="new-token.ps1" />
   </Folder>
   <Project Path="RentalClient/RentalClient.csproj" />
   <Project Path="RentalCredits/RentalCredits.csproj" />

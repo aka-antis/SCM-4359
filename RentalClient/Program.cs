@@ -5,6 +5,7 @@ using System.Text.Json;
 var resourceId = args.Length > 0 ? args[0] : "4359-R1";
 
 using var socket = new ClientWebSocket();
+socket.Options.SetRequestHeader("Authorization", "Bearer " + Environment.GetEnvironmentVariable("TOKEN"));
 await socket.ConnectAsync(new Uri("ws://localhost:8090/ws"), CancellationToken.None);
 Console.WriteLine("Connected");
 
