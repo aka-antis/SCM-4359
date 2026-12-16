@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="..\assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
-
+	<ItemGroup>
+        <Protobuf Include="..\capacity.proto" ProtoRoot=".." GrpcServices="Server" />
+	</ItemGroup>
 </Project>
