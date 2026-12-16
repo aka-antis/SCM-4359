@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/.proto/">
+    <File Path="capacity.proto" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="assignment-config.json" />
   </Folder>

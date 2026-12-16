@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+option csharp_namespace = "RentalCredits.Grpc"
+
+package capacity;
+
+service CapacitySerivce{
+	rpc GetRemaining(GetRemainingRequest) returns (CreditsReply);
+	rpc Reserve(ReserveRequest) returns (CreditsReply);
+	rpc Release(ReleaseRequest) returns (CreditsReply);
+	rpc Adjust(AdjustRequest) returns (CreditsReply);
+}
+
+message GetRemainingRequest{
+	string resource_id = 1;
+}
+
+message ReserveRequest{
+string rental_id = 1;
+string resource_id = 2;
+int64 credits = 3;
+}
+
+message ReleaseRequest{
+string rental_id = 1;
+}
+
+message AdjustRequest{
+string rental_id = 1;
+string resource_id = 2;
+int64 credits = 3;
+}
+
+message CreditsReply{
+int64 remaining = 1;
+}
